@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قوس الرحمن — رحلة الضوء في قطرة المطر</title>
+<meta name="theme-color" content="#0a1a24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@300;400;500;700&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#07141d; --bg2:#0f2a33; --bg3:#17403f;
+  --gold:#e8c987; --gold2:#f6e3b4; --cream:#efe6d2; --muted:#a9b8b4;
+  --glass:rgba(255,255,255,.06); --line:rgba(232,201,135,.28);
+  --red:#ff4b4b; --orange:#ff9a3c; --yellow:#ffe14d; --green:#46d37a; --blue:#3fa2ff; --indigo:#5b5cf0; --violet:#b05cf5;
+  --spectrum:linear-gradient(90deg,var(--red),var(--orange),var(--yellow),var(--green),var(--blue),var(--indigo),var(--violet));
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg1);color:var(--cream);font-family:'Tajawal',system-ui,sans-serif}
+body{background:radial-gradient(120% 80% at 80% 0%,#1f4a4a 0%,transparent 55%),radial-gradient(100% 70% at 0% 100%,#15363a 0%,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg1))}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.sunrays{position:fixed;top:-10%;left:-10%;width:70vmax;height:70vmax;pointer-events:none;z-index:0;
+  background:conic-gradient(from 115deg at 15% 15%,transparent 0deg,rgba(246,227,180,.10) 6deg,transparent 12deg,rgba(246,227,180,.07) 20deg,transparent 27deg,rgba(246,227,180,.09) 36deg,transparent 44deg);
+  filter:blur(2px);animation:rays 9s ease-in-out infinite alternate;transform-origin:15% 15%}
+@keyframes rays{from{opacity:.55;transform:rotate(-3deg)}to{opacity:1;transform:rotate(3deg)}}
+#progress{position:fixed;top:0;right:0;height:3px;background:var(--spectrum);z-index:30;transition:width .6s ease;box-shadow:0 0 12px rgba(255,255,255,.4)}
+
+.deck{position:fixed;inset:0;z-index:1}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:max(28px,env(safe-area-inset-top)) 22px 120px;
+  opacity:0;visibility:hidden;transform:translateX(-40px) scale(.98);transition:opacity .7s ease,transform .7s ease,visibility 0s .7s}
+.slide.prev{transform:translateX(40px) scale(.98)}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease,transform .7s ease,visibility 0s}
+.inner{max-width:760px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.slide .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.slide.active .rv{opacity:1;transform:none}
+.slide.active .rv:nth-child(2){transition-delay:.12s}.slide.active .rv:nth-child(3){transition-delay:.24s}
+.slide.active .rv:nth-child(4){transition-delay:.36s}.slide.active .rv:nth-child(5){transition-delay:.48s}
+.slide.active .rv:nth-child(6){transition-delay:.6s}.slide.active .rv:nth-child(7){transition-delay:.72s}
+
+.kicker{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.86rem;letter-spacing:.5px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+h1,h2{font-family:'Reem Kufi',sans-serif;line-height:1.25;
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#b9934f);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 18px rgba(232,201,135,.25))}
+h1{font-size:clamp(3rem,13vw,5.6rem)}
+h2{font-size:clamp(1.8rem,7vw,2.8rem)}
+h3{font-family:'Reem Kufi',sans-serif;color:var(--gold2);font-size:1.15rem;margin-bottom:4px}
+p,li{line-height:1.95;color:var(--cream);font-size:clamp(1rem,3.9vw,1.12rem);font-weight:300}
+.lead{color:var(--muted)}
+.quote{font-family:'Amiri',serif;font-style:italic;font-size:clamp(1.05rem,4.2vw,1.25rem);color:#d9cfb8;line-height:2}
+.stem{font-family:'Reem Kufi';letter-spacing:4px;font-size:1.5rem;color:var(--gold)}
+.stem b{font-size:1.9rem}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:16px 18px;backdrop-filter:blur(6px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.btn{font-family:'Tajawal';font-size:1rem;color:var(--gold2);background:rgba(232,201,135,.06);border:1px solid var(--gold);border-radius:999px;padding:11px 22px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:.25s}
+.btn:hover,.btn.on{background:rgba(232,201,135,.18);box-shadow:0 0 22px rgba(232,201,135,.25)}
+.btn.small{padding:7px 14px;font-size:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spec-text{background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.hint{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.88rem}
+.hint i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--gold);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,201,135,.5)}100%{box-shadow:0 0 0 14px rgba(232,201,135,0)}}
+canvas.viz,svg.viz{width:100%;display:block;border-radius:18px;border:1px solid var(--line);background:rgba(0,0,0,.18)}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.readout{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem;color:var(--muted)}
+.readout b{color:var(--gold2);font-weight:700}
+
+/* cover */
+.cover .inner{justify-content:flex-end;gap:10px}
+#coverArt{position:absolute;top:0;left:0;width:100%;height:62%;cursor:pointer}
+.cover .titlebox{position:relative;z-index:2}
+
+/* controls */
+.controls{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:20;
+  display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:rgba(8,22,28,.72);border:1px solid rgba(232,201,135,.22);backdrop-filter:blur(10px)}
+.controls button{width:42px;height:42px;border:0;background:none;color:var(--cream);border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.controls button:hover{background:rgba(255,255,255,.08)}
+.controls button:disabled{opacity:.3}
+.controls svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#counter{min-width:64px;text-align:center;font-size:.95rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* overview */
+#overview{position:fixed;inset:0;z-index:40;background:rgba(5,14,19,.94);backdrop-filter:blur(8px);padding:30px 20px 100px;overflow:auto;opacity:0;visibility:hidden;transition:.4s}
+#overview.open{opacity:1;visibility:visible}
+#overview .list{max-width:760px;margin:20px auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+#overview button{font-family:'Tajawal';text-align:right;background:var(--glass);border:1px solid var(--line);border-radius:14px;color:var(--cream);padding:14px;cursor:pointer;font-size:.95rem;line-height:1.5}
+#overview button span{display:block;color:var(--gold);font-family:'Reem Kufi';font-size:1.2rem}
+#overview button.cur{border-color:var(--gold);background:rgba(232,201,135,.12)}
+
+/* prism */
+.ray{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.4s ease}
+.split .ray{stroke-dashoffset:0}
+.split .ray:nth-of-type(2){transition-delay:.08s}.split .ray:nth-of-type(3){transition-delay:.16s}.split .ray:nth-of-type(4){transition-delay:.24s}
+.split .ray:nth-of-type(5){transition-delay:.32s}.split .ray:nth-of-type(6){transition-delay:.4s}.split .ray:nth-of-type(7){transition-delay:.48s}
+
+/* spectrum bars */
+.bars{display:flex;height:120px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.bars button{flex:1;border:0;cursor:pointer;transition:flex .4s;position:relative}
+.bars button.sel{flex:2.4;box-shadow:inset 0 0 0 3px rgba(255,255,255,.8)}
+#specInfo{min-height:62px}
+
+/* drop journey */
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.steps button{font-family:'Tajawal';font-size:.92rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--cream);cursor:pointer}
+.steps button.on{border-color:var(--gold);color:var(--gold2);background:rgba(232,201,135,.14)}
+.lbl{font-family:'Tajawal';font-size:13px;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px}
+.stage{opacity:0;transition:opacity .8s}
+.stage.show{opacity:1}
+
+/* conditions */
+.cond{cursor:pointer;text-align:center;transition:.35s}
+.cond .ico{font-size:2.2rem}
+.cond.ok{border-color:var(--gold);background:rgba(232,201,135,.12)}
+.cond.ok h3::after{content:" ✓";color:var(--green)}
+#condBow{opacity:0;transform:scale(.8);transition:1s}
+#condBow.show{opacity:1;transform:none}
+
+/* timeline */
+.tl{border-right:2px solid var(--line);padding-right:18px;display:flex;flex-direction:column;gap:14px}
+.tl .card{position:relative}
+.tl .card::before{content:"";position:absolute;right:-27px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.tl small{color:var(--gold);font-weight:700}
+
+/* stem letters */
+.stemcard .L{font-family:'Reem Kufi';font-size:2.2rem;line-height:1;margin-bottom:6px}
+
+/* quiz */
+.q{display:flex;flex-direction:column;gap:8px}
+.q .opts{display:flex;flex-direction:column;gap:8px}
+.q button{font-family:'Tajawal';text-align:right;font-size:1rem;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--cream);cursor:pointer;transition:.25s}
+.q button.right{border-color:var(--green);background:rgba(70,211,122,.16)}
+.q button.wrong{border-color:var(--red);background:rgba(255,75,75,.14)}
+.q .fb{font-size:.92rem;color:var(--muted);min-height:1.4em}
+#score{font-family:'Reem Kufi';color:var(--gold2);font-size:1.2rem}
+ol.steps-list{padding-right:22px}
+ol.steps-list li{margin-bottom:4px}
+.note{font-size:.9rem;color:var(--muted);border-right:3px solid var(--gold);padding-right:12px}
+@media (min-width:900px){.slide{padding-top:60px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="sunrays"></div>
+<div id="progress"></div>
+
+<main class="deck" id="deck">
+
+<!-- 1 Cover -->
+<section class="slide cover" data-title="الغلاف">
+  <canvas id="coverArt" aria-label="قوس من جزيئات ضوئية، المسي لتنثري الألوان"></canvas>
+  <div class="inner">
+    <div class="titlebox">
+      <div class="kicker rv">مشروع علمي وفق استراتيجية STEM</div>
+      <h1 class="rv">قوس الرحمن</h1>
+      <div class="row rv" style="gap:12px"><span style="font-size:1.25rem">بتطبيق</span><span class="stem"><b>S</b>T<b>E</b>M</span></div>
+      <div class="kicker rv" style="color:var(--cream);font-size:1.05rem">رحلة الضوء في قطرة المطر</div>
+      <p class="quote rv">«هل تساءلتِ يومًا لماذا يظهر القوس الملوّن بعد المطر؟ شعاعٌ أبيض من الشمس يدخل قطرةً صغيرة، فينكسر وينعكس ويتفرّق… فتُرسم في السماء لوحةٌ من سبعة ألوان، آيةٌ من آيات الخالق في كل قطرة».</p>
+      <div class="row rv" style="justify-content:space-between;margin-top:6px">
+        <span class="hint"><i></i>المسي السماء</span>
+        <button class="btn" data-next>ابدئي الرحلة <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 Question -->
+<section class="slide" data-title="السؤال المحفّز">
+  <div class="inner">
+    <div class="kicker rv">البداية بسؤال</div>
+    <h2 class="rv">لماذا يظهر القوس بعد المطر… لا قبله؟</h2>
+    <p class="rv">ينتهي المطر، وتشرق الشمس من خلفنا، وما زالت ملايين القطرات معلّقة في الهواء أمامنا. في تلك اللحظة يظهر القوس.</p>
+    <div class="grid2 rv">
+      <div class="card"><h3>☀️ ضوء الشمس</h3><p>يبدو أبيض، لكنه يحمل كل الألوان.</p></div>
+      <div class="card"><h3>💧 قطرة المطر</h3><p>تعمل كمنشورٍ زجاجيّ صغير.</p></div>
+      <div class="card"><h3>👁️ موقعكِ أنتِ</h3><p>زاوية النظر هي التي تقرر ما ترينه.</p></div>
+    </div>
+    <p class="lead rv">في هذه الرحلة نتتبّع شعاعًا واحدًا: <b class="spec-text">ضوء الشمس ← قطرة المطر ← الانكسار ← الانعكاس الداخلي ← التفرّق ← القوس</b>.</p>
+  </div>
+</section>
+
+<!-- 3 White light / prism -->
+<section class="slide" data-title="الضوء الأبيض">
+  <div class="inner">
+    <div class="kicker rv">المحطة الأولى · ضوء الشمس</div>
+    <h2 class="rv">الأبيض ليس لونًا واحدًا</h2>
+    <p class="rv">عام ١٦٦٦م مرّر <b>إسحاق نيوتن</b> شعاع شمس عبر منشور زجاجي، فخرج منه طيفٌ من الألوان. ثم جمعها بمنشورٍ ثانٍ فعادت بيضاء.</p>
+    <svg class="viz rv" id="prism" viewBox="0 0 400 220" role="img" aria-label="منشور يفصل الضوء الأبيض">
+      <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe9ff" stop-opacity=".35"/><stop offset="1" stop-color="#8fb8d8" stop-opacity=".12"/></linearGradient></defs>
+      <line x1="0" y1="120" x2="128" y2="108" stroke="#fff" stroke-width="6" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #fff)"/>
+      <path class="ray" d="M190 112 L400 92" stroke="#ff4b4b"/>
+      <path class="ray" d="M190 113 L400 110" stroke="#ff9a3c"/>
+      <path class="ray" d="M190 114 L400 128" stroke="#ffe14d"/>
+      <path class="ray" d="M190 115 L400 146" stroke="#46d37a"/>
+      <path class="ray" d="M190 116 L400 164" stroke="#3fa2ff"/>
+      <path class="ray" d="M190 117 L400 182" stroke="#5b5cf0"/>
+      <path class="ray" d="M190 118 L400 200" stroke="#b05cf5"/>
+      <polygon points="160,30 95,180 225,180" fill="url(#pg)" stroke="#e8c987" stroke-opacity=".6" stroke-width="1.5"/>
+      <line x1="128" y1="108" x2="190" y2="115" stroke="#fff" stroke-opacity=".75" stroke-width="4"/>
+      <text x="20" y="104" class="lbl">ضوء الشمس</text>
+    </svg>
+    <div class="row rv"><button class="btn" id="prismBtn">افصلي الضوء</button><span class="lead" style="font-size:.95rem">اضغطي لتري الطيف المختبئ في الضوء الأبيض</span></div>
+  </div>
+</section>
+
+<!-- 4 Spectrum -->
+<section class="slide" data-title="الطيف المرئي">
+  <div class="inner">
+    <div class="kicker rv">ألوان لها أطوال موجية</div>
+    <h2 class="rv">سبعة ألوان… وطيفٌ متصل</h2>
+    <p class="rv">كل لون موجة ضوئية لها <b>طول موجي</b> خاص به. الأحمر أطولها، والبنفسجي أقصرها. المسي أي لون:</p>
+    <div class="bars rv" id="bars"></div>
+    <div class="card rv" id="specInfo"><p class="lead">اختاري لونًا لمعرفة طوله الموجي.</p></div>
+    <p class="note rv">النانومتر جزء من مليار جزء من المتر. الطيف في الحقيقة متصل، ونيوتن هو من قسمه إلى سبعة ألوان.</p>
+  </div>
+</section>
+
+<!-- 5 Refraction -->
+<section class="slide" data-title="الانكسار">
+  <div class="inner">
+    <div class="kicker rv">المحطة الثانية · الانكسار</div>
+    <h2 class="rv">حين يدخل الضوء الماء… ينحني</h2>
+    <p class="rv">ينتقل الضوء في الهواء بسرعة ٣٠٠ ألف كم/ث تقريبًا، وفي الماء بنحو ٢٢٥ ألف كم/ث فقط. هذا التباطؤ يجعل الشعاع <b>ينكسر</b> عند سطح القطرة.</p>
+    <svg class="viz rv" id="refr" viewBox="-200 -130 400 260" role="img" aria-label="محاكاة الانكسار"></svg>
+    <label class="rv"><span class="lead">زاوية السقوط</span><input type="range" id="refrRange" min="0" max="80" value="45"></label>
+    <div class="readout rv"><span>زاوية السقوط: <b id="ri">45°</b></span><span>زاوية الانكسار: <b id="rr">32°</b></span><span>معامل انكسار الماء: <b>١٫٣٣</b></span></div>
+  </div>
+</section>
+
+<!-- 6 Dispersion -->
+<section class="slide" data-title="التفرّق">
+  <div class="inner">
+    <div class="kicker rv">المحطة الثالثة · التفرّق</div>
+    <h2 class="rv">لكل لون انحناؤه الخاص</h2>
+    <p class="rv">ينكسر <b style="color:#c99bff">البنفسجي</b> أكثر قليلًا من <b style="color:#ff7b7b">الأحمر</b>، لأن معامل انكسار الماء يختلف باختلاف الطول الموجي. لذلك تنفصل الألوان. هذه الظاهرة اسمها <b class="spec-text">التفرّق (التشتت)</b>.</p>
+    <svg class="viz rv" id="disp" viewBox="-200 -130 400 260" role="img" aria-label="محاكاة التفرق"></svg>
+    <label class="rv"><span class="lead">زاوية السقوط</span><input type="range" id="dispRange" min="10" max="80" value="60"></label>
+    <div class="readout rv"><span>الأحمر (n=1.331): <b id="dr">—</b></span><span>البنفسجي (n=1.343): <b id="dv">—</b></span><span>الفرق: <b id="dd">—</b></span></div>
+    <p class="note rv">الفرق صغير جدًا، لذلك كبّرناه في الرسم عشر مرات حتى يظهر.</p>
+  </div>
+</section>
+
+<!-- 7 Drop journey -->
+<section class="slide" data-title="رحلة الشعاع داخل القطرة">
+  <div class="inner">
+    <div class="kicker rv">قلب الحكاية</div>
+    <h2 class="rv">رحلة الشعاع داخل قطرة</h2>
+    <div class="steps rv" id="dropSteps">
+      <button data-s="1">١ ضوء الشمس</button><button data-s="2">٢ الانكسار</button><button data-s="3">٣ الانعكاس الداخلي</button><button data-s="4">٤ التفرّق</button><button data-s="5">٥ القوس</button>
+    </div>
+    <svg class="viz rv" id="drop" viewBox="-200 -150 400 300" role="img" aria-label="مسار الضوء داخل قطرة المطر"></svg>
+    <div class="card rv" id="dropText"><p></p></div>
+    <div class="row rv"><button class="btn small" id="dropPlay">▶ تشغيل الرحلة كاملة</button></div>
+  </div>
+</section>
+
+<!-- 8 42 degrees -->
+<section class="slide" data-title="سرّ الزاوية ٤٢°">
+  <div class="inner">
+    <div class="kicker rv">الرياضيات في السماء</div>
+    <h2 class="rv">سرّ الزاوية ٤٢°</h2>
+    <p class="rv">يخرج الضوء الأحمر من القطرة بزاوية نحو <b>٤٢°</b> عن خط الشمس، والبنفسجي بنحو <b>٤٠°</b>. لذلك يظهر القوس دائمًا على بعد ٤٢° من <b>النقطة المقابلة للشمس</b>، أي من ظل رأسكِ.</p>
+    <canvas class="viz rv" id="sunCanvas" height="280"></canvas>
+    <label class="rv"><span class="lead">ارتفاع الشمس خلفكِ</span><input type="range" id="sunRange" min="0" max="60" value="15"></label>
+    <div class="readout rv"><span>ارتفاع الشمس: <b id="sunH">15°</b></span><span>ارتفاع قمة القوس: <b id="bowTop">27°</b></span></div>
+    <p class="lead rv" id="sunMsg"></p>
+  </div>
+</section>
+
+<!-- 9 Why an arc -->
+<section class="slide" data-title="لماذا قوس؟">
+  <div class="inner">
+    <div class="kicker rv">هندسة المخروط</div>
+    <h2 class="rv">لماذا قوس… وليس خطًا؟</h2>
+    <p class="rv">كل القطرات التي تقع على بعد ٤٢° من ظل رأسكِ ترسل إليكِ اللون الأحمر، وهي تشكّل معًا <b>دائرة</b>. الأرض تحجب نصفها السفلي فنرى قوسًا. القطرات تتساقط وتتبدل، لكن الدائرة ثابتة في مكانها.</p>
+    <canvas class="viz rv" id="coneCanvas" height="300"></canvas>
+    <div class="row rv"><button class="btn small" id="planeBtn">✈️ شاهديه من الطائرة</button><span class="lead" style="font-size:.92rem">بلا أرض تحجبه يظهر القوس دائرة كاملة</span></div>
+  </div>
+</section>
+
+<!-- 10 Conditions -->
+<section class="slide" data-title="شروط الرؤية">
+  <div class="inner">
+    <div class="kicker rv">متى ترينه؟</div>
+    <h2 class="rv">ثلاثة شروط لرؤية القوس</h2>
+    <p class="lead rv">المسي كل بطاقة لتحققي الشرط:</p>
+    <div class="grid2 rv" id="conds">
+      <div class="card cond"><div class="ico">☀️</div><h3>الشمس خلفكِ</h3><p>يرجع الضوء من القطرات نحو جهة الشمس.</p></div>
+      <div class="card cond"><div class="ico">🌧️</div><h3>المطر أمامكِ</h3><p>قطرات معلّقة في الجهة المقابلة للشمس.</p></div>
+      <div class="card cond"><div class="ico">🌅</div><h3>الشمس منخفضة</h3><p>أقل من ٤٢°، أي صباحًا أو عصرًا.</p></div>
+    </div>
+    <svg id="condBow" class="rv" viewBox="0 0 300 110" style="max-width:340px;margin:auto">
+      <g fill="none" stroke-width="5" stroke-linecap="round">
+        <path d="M30 105 A120 120 0 0 1 270 105" stroke="#ff4b4b"/><path d="M35 105 A115 115 0 0 1 265 105" stroke="#ff9a3c"/>
+        <path d="M40 105 A110 110 0 0 1 260 105" stroke="#ffe14d"/><path d="M45 105 A105 105 0 0 1 255 105" stroke="#46d37a"/>
+        <path d="M50 105 A100 100 0 0 1 250 105" stroke="#3fa2ff"/><path d="M55 105 A95 95 0 0 1 245 105" stroke="#5b5cf0"/>
+        <path d="M60 105 A90 90 0 0 1 240 105" stroke="#b05cf5"/>
+      </g>
+      <text x="150" y="98" text-anchor="middle" class="lbl" style="font-size:15px">اكتملت الشروط!</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 11 Secondary bow -->
+<section class="slide" data-title="القوس الثانوي">
+  <div class="inner">
+    <div class="kicker rv">مفاجأة السماء</div>
+    <h2 class="rv">القوس الثانوي والحزام المظلم</h2>
+    <p class="rv">أحيانًا ينعكس الضوء <b>مرتين</b> داخل القطرة، فيظهر قوس ثانٍ أعلى (عند ٥١° تقريبًا). يكون أبهت لأن بعض الضوء يُفقد في كل انعكاس، و<b>ألوانه معكوسة</b>: الأحمر في الداخل.</p>
+    <svg class="viz rv" viewBox="0 0 400 210" role="img" aria-label="قوس رئيسي وثانوي">
+      <defs><clipPath id="hz"><rect x="0" y="0" width="400" height="190"/></clipPath></defs>
+      <g clip-path="url(#hz)" fill="none">
+        <circle cx="200" cy="200" r="118" fill="rgba(255,255,255,.06)" stroke="none"/>
+        <circle cx="200" cy="200" r="138" stroke="rgba(0,0,0,.32)" stroke-width="22"/>
+        <g stroke-width="3.2" opacity=".95">
+          <circle cx="200" cy="200" r="127" stroke="#ff4b4b"/><circle cx="200" cy="200" r="124" stroke="#ff9a3c"/><circle cx="200" cy="200" r="121" stroke="#ffe14d"/>
+          <circle cx="200" cy="200" r="118" stroke="#46d37a"/><circle cx="200" cy="200" r="115" stroke="#3fa2ff"/><circle cx="200" cy="200" r="112" stroke="#5b5cf0"/><circle cx="200" cy="200" r="109" stroke="#b05cf5"/>
+        </g>
+        <g stroke-width="3.6" opacity=".45">
+          <circle cx="200" cy="200" r="151" stroke="#ff4b4b"/><circle cx="200" cy="200" r="155" stroke="#ff9a3c"/><circle cx="200" cy="200" r="159" stroke="#ffe14d"/>
+          <circle cx="200" cy="200" r="163" stroke="#46d37a"/><circle cx="200" cy="200" r="167" stroke="#3fa2ff"/><circle cx="200" cy="200" r="171" stroke="#5b5cf0"/><circle cx="200" cy="200" r="175" stroke="#b05cf5"/>
+        </g>
+      </g>
+      <rect x="0" y="190" width="400" height="20" fill="#163a2c"/>
+      <text x="200" y="45" text-anchor="middle" class="lbl">الحزام المظلم (حزام ألكسندر)</text>
+      <text x="345" y="180" text-anchor="middle" class="lbl">الثانوي</text>
+      <text x="200" y="150" text-anchor="middle" class="lbl">الرئيسي</text>
+    </svg>
+    <p class="lead rv">السماء داخل القوس الرئيسي أكثر إشراقًا، وبين القوسين حزام مظلم لا يصل منه ضوء منعكس إلى عينكِ.</p>
+  </div>
+</section>
+
+<!-- 12 History -->
+<section class="slide" data-title="رحلة العلماء">
+  <div class="inner">
+    <div class="kicker rv">تاريخ الفكرة</div>
+    <h2 class="rv">علماء تتبّعوا الشعاع</h2>
+    <div class="tl rv">
+      <div class="card"><small>نحو ١٠٢١م</small><h3>ابن الهيثم</h3><p>وضع في «كتاب المناظر» أسس علم البصريات التجريبي ودرس الانكسار.</p></div>
+      <div class="card"><small>نحو ١٣٠٠م</small><h3>كمال الدين الفارسي</h3><p>استخدم في «تنقيح المناظر» كرة زجاجية مملوءة بالماء نموذجًا للقطرة، وفسّر القوس بانكسارين وانعكاس. وفي الفترة نفسها توصّل ثيودوريك الفرايبرغي إلى تفسير مشابه.</p></div>
+      <div class="card"><small>١٦٣٧م</small><h3>رينيه ديكارت</h3><p>حسب رياضيًا أن القوس يظهر عند زاوية ٤٢° تقريبًا.</p></div>
+      <div class="card"><small>١٦٦٦–١٧٠٤م</small><h3>إسحاق نيوتن</h3><p>فسّر سبب الألوان بالتفرّق، أي اختلاف انكسار كل لون.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 STEM -->
+<section class="slide" data-title="القوس بعدسة STEM">
+  <div class="inner">
+    <div class="kicker rv">التكامل بين المجالات</div>
+    <h2 class="rv">القوس بعدسة STEM</h2>
+    <div class="grid2 rv">
+      <div class="card stemcard"><div class="L spec-text">S</div><h3>العلوم</h3><p>الانكسار والانعكاس الداخلي والتفرّق، وطبيعة الضوء الموجية.</p></div>
+      <div class="card stemcard"><div class="L spec-text">T</div><h3>التقنية</h3><p>مطياف يحلّل ضوء النجوم، وألياف بصرية تنقل الإنترنت بالانعكاس الداخلي.</p></div>
+      <div class="card stemcard"><div class="L spec-text">E</div><h3>الهندسة</h3><p>تصميم جهاز يصنع قوسًا: رذّاذ ماء، وزاوية مدروسة، ومصدر ضوء.</p></div>
+      <div class="card stemcard"><div class="L spec-text">M</div><h3>الرياضيات</h3><p>قانون سنل <b>n₁ sin θ₁ = n₂ sin θ₂</b>، وزاوية ٤٢°، وهندسة المخروط.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 Experiment -->
+<section class="slide" data-title="تجربة منزلية">
+  <div class="inner">
+    <div class="kicker rv">E · تحدٍّ هندسي</div>
+    <h2 class="rv">اصنعي قوسكِ بنفسكِ</h2>
+    <div class="grid2 rv">
+      <div class="card"><h3>التجربة (١): الرذاذ</h3>
+        <ol class="steps-list"><li>قفي في الحديقة صباحًا أو عصرًا والشمس خلفكِ.</li><li>رشّي الماء رذاذًا ناعمًا أمامكِ بخرطوم أو بخّاخ.</li><li>حرّكي الرذاذ حتى يظهر القوس على بعد ٤٢° من ظل رأسكِ.</li></ol></div>
+      <div class="card"><h3>التجربة (٢): كأس الماء</h3>
+        <ol class="steps-list"><li>املئي كأسًا شفافًا بالماء وضعيه عند نافذة مشمسة.</li><li>ضعي ورقة بيضاء على الأرض أمامه.</li><li>غيّري زاوية الكأس حتى يظهر الطيف على الورقة.</li></ol></div>
+    </div>
+    <p class="note rv">سجّلي ملاحظاتكِ: ترتيب الألوان، وأفضل زاوية، وتأثير ارتفاع الشمس. لا تنظري إلى الشمس مباشرة أبدًا.</p>
+  </div>
+</section>
+
+<!-- 15 Quiz -->
+<section class="slide" data-title="اختبري نفسكِ">
+  <div class="inner">
+    <div class="kicker rv">تقويم ختامي</div>
+    <h2 class="rv">اختبري نفسكِ</h2>
+    <div id="quiz" class="rv" style="display:flex;flex-direction:column;gap:18px"></div>
+    <div id="score" class="rv"></div>
+  </div>
+</section>
+
+<!-- 16 Closing -->
+<section class="slide" data-title="الخاتمة">
+  <div class="inner" style="text-align:center;align-items:center">
+    <div class="kicker rv">نهاية الرحلة</div>
+    <h2 class="rv">في كل قطرةٍ… آية</h2>
+    <p class="quote rv">«شعاعٌ واحد، وقطرةٌ واحدة، وقوانين دقيقة لا تخطئ زاويتها: انكسارٌ فانعكاسٌ فتفرّق… فإذا السماء تزدان بقوسٍ من نور. سبحان من أتقن كل شيء صنعًا».</p>
+    <p class="lead rv">في المرة القادمة التي يتوقف فيها المطر، أديري ظهركِ للشمس… وابحثي عن الزاوية ٤٢°.</p>
+    <div class="row rv" style="justify-content:center"><button class="btn" data-goto="0">أعيدي الرحلة ↻</button></div>
+  </div>
+</section>
+</main>
+
+<nav class="controls" aria-label="التحكم بالعرض">
+  <button id="soundBtn" title="الصوت" aria-label="تشغيل الصوت"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="sndWave" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" opacity=".25"/></svg></button>
+  <button id="gridBtn" title="كل الشرائح" aria-label="كل الشرائح"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button>
+  <button id="prevBtn" title="السابق" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  <span id="counter">١ / ١٦</span>
+  <button id="nextBtn" title="التالي" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+</nav>
+
+<div id="overview"><h2 style="text-align:center">كل المحطات</h2><div class="list" id="ovList"></div></div>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const COLORS = ['#ff4b4b','#ff9a3c','#ffe14d','#46d37a','#3fa2ff','#5b5cf0','#b05cf5'];
+const NAMES  = ['الأحمر','البرتقالي','الأصفر','الأخضر','الأزرق','النيلي','البنفسجي'];
+const WAVES  = ['٦٢٠–٧٥٠','٥٩٠–٦٢٠','٥٧٠–٥٩٠','٤٩٥–٥٧٠','٤٥٠–٤٩٥','٤٢٥–٤٥٠','٣٨٠–٤٢٥'];
+const deg = Math.PI/180;
+
+/* ---------- navigation ---------- */
+const slides = $$('.slide'); let cur = 0;
+const N = slides.length;
+function go(i){
+  i = Math.max(0, Math.min(N-1, i));
+  slides.forEach((s,k)=>{ s.classList.toggle('active',k===i); s.classList.toggle('prev',k<i); });
+  if (i!==cur) chime(i);
+  cur = i;
+  $('#counter').textContent = AR(i+1)+' / '+AR(N);
+  $('#progress').style.width = ((i+1)/N*100)+'%';
+  $('#prevBtn').disabled = i===0; $('#nextBtn').disabled = i===N-1;
+  slides[i].scrollTop = 0;
+  history.replaceState(null,'','#'+(i+1));
+  onEnter(i);
+}
+$('#nextBtn').onclick=()=>go(cur+1); $('#prevBtn').onclick=()=>go(cur-1);
+$$('[data-next]').forEach(b=>b.onclick=()=>go(cur+1));
+$$('[data-goto]').forEach(b=>b.onclick=()=>go(+b.dataset.goto));
+document.addEventListener('keydown',e=>{
+  if($('#overview').classList.contains('open')){ if(e.key==='Escape') toggleOv(false); return; }
+  if(e.target.tagName==='INPUT') return;
+  if(['ArrowLeft','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1);}
+  if(['ArrowRight','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}
+});
+let tx=null,ty=null;
+document.addEventListener('touchstart',e=>{ if(e.target.closest('input,canvas')){tx=null;return;} tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
+document.addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) go(cur + (dx>0?1:-1)); tx=null; });
+// overview
+const ov=$('#overview'), ovList=$('#ovList');
+slides.forEach((s,i)=>{ const b=document.createElement('button'); b.innerHTML='<span>'+AR(i+1)+'</span>'+s.dataset.title; b.onclick=()=>{toggleOv(false);go(i)}; ovList.appendChild(b); });
+function toggleOv(o){ ov.classList.toggle('open',o); [...ovList.children].forEach((b,i)=>b.classList.toggle('cur',i===cur)); }
+$('#gridBtn').onclick=()=>toggleOv(!ov.classList.contains('open'));
+
+/* ---------- sound (Web Audio, generated) ---------- */
+let actx=null, master=null, soundOn=false;
+function initAudio(){
+  actx = new (window.AudioContext||window.webkitAudioContext)();
+  master = actx.createGain(); master.gain.value=0; master.connect(actx.destination);
+  // rain
+  const len=actx.sampleRate*2, buf=actx.createBuffer(1,len,actx.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+  const src=actx.createBufferSource(); src.buffer=buf; src.loop=true;
+  const lp=actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1400;
+  const hp=actx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=300;
+  const rg=actx.createGain(); rg.gain.value=.09;
+  src.connect(hp).connect(lp).connect(rg).connect(master); src.start();
+  // soft pad
+  [196,246.94,293.66,392].forEach((f,k)=>{
+    const o=actx.createOscillator(); o.type='sine'; o.frequency.value=f;
+    const g=actx.createGain(); g.gain.value=.018;
+    const l=actx.createOscillator(); l.frequency.value=.07+k*.03; const lg=actx.createGain(); lg.gain.value=.012;
+    l.connect(lg).connect(g.gain); o.connect(g).connect(master); o.start(); l.start();
+  });
+}
+function chime(i){
+  if(!soundOn||!actx) return;
+  const notes=[523.25,587.33,659.25,783.99,880,1046.5];
+  const o=actx.createOscillator(), g=actx.createGain(); o.type='triangle'; o.frequency.value=notes[i%notes.length];
+  g.gain.setValueAtTime(0,actx.currentTime); g.gain.linearRampToValueAtTime(.06,actx.currentTime+.02); g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+1.6);
+  o.connect(g).connect(master); o.start(); o.stop(actx.currentTime+1.7);
+}
+$('#soundBtn').onclick=()=>{
+  if(!actx) initAudio();
+  soundOn=!soundOn; actx.resume();
+  master.gain.linearRampToValueAtTime(soundOn?1:0, actx.currentTime+.8);
+  $('#sndWave').setAttribute('opacity', soundOn?1:.25);
+};
+
+/* ---------- global sky: rain + bokeh ---------- */
+const sky=$('#sky'), sc=sky.getContext('2d'); let W,H,DPR=Math.min(2,devicePixelRatio||1);
+const drops=[], bokeh=[];
+function resizeSky(){ W=innerWidth; H=innerHeight; sky.width=W*DPR; sky.height=H*DPR; sc.setTransform(DPR,0,0,DPR,0,0); }
+for(let i=0;i<140;i++) drops.push({x:Math.random(),y:Math.random(),l:8+Math.random()*16,v:.6+Math.random()*.8,a:.08+Math.random()*.22});
+for(let i=0;i<14;i++) bokeh.push({x:Math.random(),y:Math.random(),r:10+Math.random()*40,v:.02+Math.random()*.05,p:Math.random()*6,c:COLORS[i%7]});
+let rainLevel=1;
+function drawSky(t){
+  sc.clearRect(0,0,W,H);
+  const target = cur===0?1:(cur===1?.7:.3); rainLevel += (target-rainLevel)*.03;
+  sc.lineCap='round';
+  drops.forEach((d,i)=>{
+    if(i/drops.length>rainLevel) return;
+    d.y += d.v*.012; if(d.y>1.05){d.y=-.05;d.x=Math.random();}
+    const x=d.x*W, y=d.y*H;
+    sc.strokeStyle='rgba(180,215,235,'+d.a+')'; sc.lineWidth=1;
+    sc.beginPath(); sc.moveTo(x,y); sc.lineTo(x-d.l*.18,y+d.l); sc.stroke();
+  });
+  bokeh.forEach(b=>{
+    b.y -= b.v*.002; if(b.y<-.1) b.y=1.1;
+    const a=.05+.04*Math.sin(t*.001+b.p);
+    const g=sc.createRadialGradient(b.x*W,b.y*H,0,b.x*W,b.y*H,b.r);
+    g.addColorStop(0,'rgba(246,227,180,'+a*1.6+')'); g.addColorStop(1,'rgba(246,227,180,0)');
+    sc.fillStyle=g; sc.beginPath(); sc.arc(b.x*W,b.y*H,b.r,0,7); sc.fill();
+  });
+}
+
+/* ---------- cover: particle rainbow ---------- */
+const cv=$('#coverArt'), cc=cv.getContext('2d'); let CW,CH;
+const parts=[], bursts=[]; let coverStart=performance.now();
+function resizeCover(){ CW=cv.clientWidth; CH=cv.clientHeight; cv.width=CW*DPR; cv.height=CH*DPR; cc.setTransform(DPR,0,0,DPR,0,0); }
+for(let i=0;i<1100;i++){ const b=Math.floor(Math.random()*7); parts.push({b,t:Math.random(),j:(Math.random()-.5)*1.6,s:.6+Math.random()*1.8,p:Math.random()*6.28,w:1+Math.random()*3}); }
+const letters=['S','T','E','M'];
+cv.addEventListener('pointerdown',e=>{
+  const r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+  for(let i=0;i<70;i++){ const a=Math.random()*6.28, v=1+Math.random()*4; bursts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,life:1,c:COLORS[i%7],r:1+Math.random()*2.5}); }
+  if(soundOn&&actx){ [0,1,2].forEach(k=>setTimeout(()=>chime(k*2+cur),k*90)); }
+});
+function drawCover(t){
+  if(cur!==0) return;
+  cc.clearRect(0,0,CW,CH);
+  const cx=CW/2, cy=CH*.98, R=Math.min(CW*.46, CH*.82), band=R*.028;
+  const prog=Math.min(1,(t-coverStart)/2800);
+  // glow
+  cc.globalCompositeOperation='lighter';
+  const g=cc.createRadialGradient(cx,cy,R*.7,cx,cy,R*1.15); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(.5,'rgba(232,201,135,'+(.06*prog)+')'); g.addColorStop(1,'rgba(255,255,255,0)');
+  cc.fillStyle=g; cc.fillRect(0,0,CW,CH);
+  parts.forEach(p=>{
+    if(p.t>prog) return;
+    const a=Math.PI+p.t*Math.PI;
+    const rr=R-(p.b*band)+p.j*band*.6+Math.sin(t*.0006*p.s+p.p)*2;
+    const x=cx+Math.cos(a)*rr, y=cy+Math.sin(a)*rr;
+    const al=.35+.65*Math.abs(Math.sin(t*.002*p.s+p.p));
+    cc.fillStyle=COLORS[p.b]; cc.globalAlpha=al*.85;
+    cc.beginPath(); cc.arc(x,y,p.w*.55,0,7); cc.fill();
+    if(p.w>3.6){ cc.globalAlpha=al*.25; cc.beginPath(); cc.arc(x,y,p.w*2,0,7); cc.fill(); }
+  });
+  // drop at the head of the drawing
+  if(prog<1){ const a=Math.PI+prog*Math.PI, x=cx+Math.cos(a)*(R-band*3), y=cy+Math.sin(a)*(R-band*3);
+    cc.globalAlpha=1; const dg=cc.createRadialGradient(x,y,0,x,y,22); dg.addColorStop(0,'rgba(255,255,255,.95)'); dg.addColorStop(1,'rgba(255,255,255,0)'); cc.fillStyle=dg; cc.beginPath(); cc.arc(x,y,22,0,7); cc.fill(); }
+  // orbiting letters
+  cc.globalAlpha=.9; cc.globalCompositeOperation='source-over';
+  cc.font='600 '+Math.max(14,R*.07)+'px Reem Kufi'; cc.textAlign='center'; cc.textBaseline='middle';
+  letters.forEach((L,k)=>{
+    const a=Math.PI+((t*.00005+k/4)%1)*Math.PI, rr=R+18+Math.sin(t*.001+k)*6;
+    cc.fillStyle='#f6e3b4'; cc.shadowColor='#e8c987'; cc.shadowBlur=12; cc.globalAlpha=Math.min(1,prog*1.4)*.85;
+    cc.fillText(L,cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);
+  });
+  cc.shadowBlur=0;
+  // bursts
+  cc.globalCompositeOperation='lighter';
+  for(let i=bursts.length-1;i>=0;i--){ const b=bursts[i]; b.x+=b.vx; b.y+=b.vy; b.vy+=.07; b.life-=.014;
+    if(b.life<=0){bursts.splice(i,1);continue;} cc.globalAlpha=b.life; cc.fillStyle=b.c; cc.beginPath(); cc.arc(b.x,b.y,b.r,0,7); cc.fill(); }
+  cc.globalAlpha=1; cc.globalCompositeOperation='source-over';
+}
+
+/* ---------- prism ---------- */
+$('#prismBtn').onclick=e=>{ const on=$('#prism').classList.toggle('split'); e.currentTarget.textContent=on?'اجمعي الضوء':'افصلي الضوء'; };
+
+/* ---------- spectrum bars ---------- */
+COLORS.forEach((c,i)=>{ const b=document.createElement('button'); b.style.background=c; b.setAttribute('aria-label',NAMES[i]);
+  b.onclick=()=>{ $$('#bars button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel');
+    $('#specInfo').innerHTML='<h3 style="color:'+c+'">'+NAMES[i]+'</h3><p>الطول الموجي: <b>'+WAVES[i]+' نانومتر</b>'+(i===0?' (الأطول، والأقل انكسارًا)':i===6?' (الأقصر، والأكثر انكسارًا)':'')+'</p>'; };
+  $('#bars').appendChild(b); });
+
+/* ---------- refraction & dispersion svgs ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); parent&&parent.appendChild(e); return e; }
+function txt(parent,x,y,s,anchor){ const t=el('text',{x,y,class:'lbl','text-anchor':anchor||'middle'},parent); t.textContent=s; return t; }
+function drawRefr(){
+  const s=$('#refr'); s.innerHTML='';
+  const i=+$('#refrRange').value, r=Math.asin(Math.sin(i*deg)/1.33)/deg;
+  el('rect',{x:-200,y:0,width:400,height:130,fill:'rgba(63,162,255,.18)'},s);
+  el('line',{x1:-200,y1:0,x2:200,y2:0,stroke:'rgba(160,210,255,.6)'},s);
+  el('line',{x1:0,y1:-125,x2:0,y2:125,stroke:'rgba(255,255,255,.3)','stroke-dasharray':'5 6'},s);
+  const L=150;
+  el('line',{x1:-Math.sin(i*deg)*L,y1:-Math.cos(i*deg)*L,x2:0,y2:0,stroke:'#fff','stroke-width':4,'stroke-linecap':'round'},s);
+  el('line',{x1:0,y1:0,x2:Math.sin(r*deg)*L,y2:Math.cos(r*deg)*L,stroke:'#fff','stroke-width':4,'stroke-linecap':'round',opacity:.85},s);
+  el('line',{x1:0,y1:0,x2:Math.sin(i*deg)*L,y2:Math.cos(i*deg)*L,stroke:'rgba(255,255,255,.25)','stroke-width':2,'stroke-dasharray':'4 6'},s);
+  txt(s,-150,-100,'هواء'); txt(s,-150,110,'ماء'); txt(s,40,-108,'العمود المقام');
+  txt(s,120,112,'لو لم ينكسر');
+  $('#ri').textContent=AR(i)+'°'; $('#rr').textContent=AR(Math.round(r))+'°';
+}
+function drawDisp(){
+  const s=$('#disp'); s.innerHTML='';
+  const i=+$('#dispRange').value, rR=Math.asin(Math.sin(i*deg)/1.331)/deg, rV=Math.asin(Math.sin(i*deg)/1.343)/deg;
+  el('rect',{x:-200,y:0,width:400,height:130,fill:'rgba(63,162,255,.18)'},s);
+  el('line',{x1:-200,y1:0,x2:200,y2:0,stroke:'rgba(160,210,255,.6)'},s);
+  el('line',{x1:0,y1:-125,x2:0,y2:125,stroke:'rgba(255,255,255,.3)','stroke-dasharray':'5 6'},s);
+  const L=150, mid=(rR+rV)/2, ex=10;
+  el('line',{x1:-Math.sin(i*deg)*L,y1:-Math.cos(i*deg)*L,x2:0,y2:0,stroke:'#fff','stroke-width':4,'stroke-linecap':'round'},s);
+  COLORS.forEach((c,k)=>{ const a=(mid+((rR-mid)+(rV-rR)*k/6)*ex)*deg;
+    el('line',{x1:0,y1:0,x2:Math.sin(a)*L,y2:Math.cos(a)*L,stroke:c,'stroke-width':3,'stroke-linecap':'round'},s); });
+  txt(s,-150,-100,'هواء'); txt(s,-150,110,'ماء');
+  $('#dr').textContent=rR.toFixed(2)+'°'; $('#dv').textContent=rV.toFixed(2)+'°'; $('#dd').textContent=(rR-rV).toFixed(2)+'°';
+}
+$('#refrRange').oninput=drawRefr; $('#dispRange').oninput=drawDisp; drawRefr(); drawDisp();
+
+/* ---------- drop journey (real geometry, primary bow) ---------- */
+const STEP_TEXT={
+ 1:'<h3>☀️ ضوء الشمس يصل القطرة</h3><p>شعاع أبيض من الشمس يحمل كل الألوان ويتجه نحو قطرة مطر معلّقة في الهواء. معلومة: قطرات المطر الصغيرة <b>كروية</b> تقريبًا، وليست على شكل دمعة كما نرسمها عادة.</p>',
+ 2:'<h3>↘ الانكسار عند الدخول</h3><p>عندما يعبر الشعاع من الهواء إلى الماء يتباطأ فينحني. هذا هو <b>الانكسار</b> الأول.</p>',
+ 3:'<h3>↩ الانعكاس الداخلي</h3><p>يصل الشعاع إلى الجدار الخلفي للقطرة فينعكس عنه كما في المرآة، ويعود نحو الجهة التي أتى منها.</p>',
+ 4:'<h3>🌈 التفرّق عند الخروج</h3><p>يخرج الشعاع إلى الهواء فينكسر مرة ثانية. ولأن كل لون ينكسر بقدر مختلف تنفصل الألوان: يخرج الأحمر بزاوية نحو ٤٢° والبنفسجي بنحو ٤٠°.</p>',
+ 5:'<h3>✨ ملايين القطرات تصنع القوس</h3><p>كل قطرة ترسل إلى عينكِ لونًا واحدًا بحسب موقعها. القطرات الأعلى ترسل الأحمر والأدنى ترسل البنفسجي، ومعًا ترسم القوس.</p>'
+};
+function dropPath(n,b,R){
+  const i=Math.asin(b), r=Math.asin(b/n);
+  const th1=Math.PI-i, th2=th1-(Math.PI-2*r), th3=th2-(Math.PI-2*r);
+  const P=th=>[R*Math.cos(th),-R*Math.sin(th)];
+  const D=Math.PI+2*i-4*r, dirA=-D; // exit direction (math coords)
+  const p3=P(th3), L=260;
+  return {p1:P(th1),p2:P(th2),p3,p4:[p3[0]+Math.cos(dirA)*L,p3[1]-Math.sin(dirA)*L],dev:180-D/deg};
+}
+let dropStage=0;
+function drawDrop(stage){
+  dropStage=stage; const s=$('#drop'); s.innerHTML='';
+  const R=85, b=.86;
+  const defs=el('defs',{},s);
+  const rg=el('radialGradient',{id:'dg',cx:'38%',cy:'35%',r:'70%'},defs);
+  el('stop',{offset:'0','stop-color':'#ffffff','stop-opacity':'.55'},rg); el('stop',{offset:'.45','stop-color':'#9fd3ff','stop-opacity':'.16'},rg); el('stop',{offset:'1','stop-color':'#2b6d9a','stop-opacity':'.35'},rg);
+  const gl=el('filter',{id:'glow'},defs); el('feGaussianBlur',{stdDeviation:'2.2'},gl);
+  // meadow hint
+  el('path',{d:'M-200 120 Q-100 95 0 112 T200 104 V150 H-200Z',fill:'rgba(70,140,80,.35)'},s);
+  const g5=el('g',{class:'stage'+(stage>=5?' show':'')},s);
+  COLORS.forEach((c,k)=>{ const rr=300-k*7; g5.appendChild(el('path',{d:`M ${-rr-40} 190 A ${rr} ${rr} 0 0 1 ${rr-40} 190`,fill:'none',stroke:c,'stroke-width':7,opacity:.5})); });
+  g5.appendChild(txt(null,-150,-40,'قوس المطر'));
+  // raindrop: small raindrops are spherical, not teardrop-shaped
+  const D=el('g',{transform:'translate(30,-22)'},s);
+  el('circle',{cx:0,cy:0,r:R,fill:'url(#dg)',stroke:'rgba(255,255,255,.55)','stroke-width':1.4},D);
+  el('ellipse',{cx:-32,cy:-38,rx:18,ry:9,fill:'rgba(255,255,255,.45)',transform:'rotate(-35 -32 -38)'},D);
+  const red=dropPath(1.331,b,R), vio=dropPath(1.343,b,R);
+  const line=(a,c,w,cls,op)=>el('line',{x1:a[0][0],y1:a[0][1],x2:a[1][0],y2:a[1][1],stroke:c,'stroke-width':w,'stroke-linecap':'round',class:cls||'',opacity:op||1},s);
+  const g=(k)=>el('g',{class:'stage'+(stage>=k?' show':'')},D);
+  // stage1 incoming
+  const g1=g(1); g1.appendChild(line([[-240,red.p1[1]],red.p1],'#fff',5)); g1.appendChild(line([[-240,red.p1[1]],red.p1],'#fff',10,'',.25));
+  // stage2 inside first chord
+  const g2=g(2); g2.appendChild(line([red.p1,red.p2],'#fff',3.5,'',.9));
+  // stage3 reflection
+  const g3=g(3); g3.appendChild(line([red.p2,[(red.p3[0]+vio.p3[0])/2,(red.p3[1]+vio.p3[1])/2]],'#fff',3,'',.85));
+  // stage4 exit fan (exaggerated spread x6)
+  const g4=g(4);
+  COLORS.forEach((c,k)=>{
+    const f=k/6, start=[red.p3[0]+(vio.p3[0]-red.p3[0])*f, red.p3[1]+(vio.p3[1]-red.p3[1])*f];
+    const ang=Math.atan2(red.p4[1]-red.p3[1],red.p4[0]-red.p3[0]) + (Math.atan2(vio.p4[1]-vio.p3[1],vio.p4[0]-vio.p3[0])-Math.atan2(red.p4[1]-red.p3[1],red.p4[0]-red.p3[0]))*f*6;
+    g4.appendChild(line([start,[start[0]+Math.cos(ang)*260,start[1]+Math.sin(ang)*260]],c,4,'',.9));
+  });
+  // labels
+  const lab=(k,x,y,t,anc)=>{ const gg=g(k); gg.appendChild(txt(null,x,y,t,anc)); };
+  lab(1,-170,red.p1[1]-12,'ضوء الشمس'); lab(1,55,-90,'قطرة المطر');
+  lab(2,red.p1[0]-6,red.p1[1]-14,'انكسار','end');
+  lab(3,red.p2[0]+8,red.p2[1]-10,'انعكاس داخلي','start');
+  lab(4,red.p3[0]+12,red.p3[1]+6,'انكسار وتفرّق','start');
+  lab(4,-120,160,'٤٢° أحمر · ٤٠° بنفسجي');
+  $$('#dropSteps button').forEach(bn=>bn.classList.toggle('on',+bn.dataset.s===stage));
+  $('#dropText').innerHTML=STEP_TEXT[stage]||'';
+}
+$$('#dropSteps button').forEach(bn=>bn.onclick=()=>{ clearInterval(playT); drawDrop(+bn.dataset.s); });
+let playT=null;
+$('#dropPlay').onclick=()=>{ clearInterval(playT); let k=1; drawDrop(k); playT=setInterval(()=>{ k++; if(k>5){clearInterval(playT);return;} drawDrop(k); chime(k); },2200); };
+
+/* ---------- sun angle canvas ---------- */
+const suc=$('#sunCanvas'), sx=suc.getContext('2d');
+let planeMode=false;
+function fitCanvas(c,h){ const w=c.clientWidth||600; c.width=w*DPR; c.height=h*DPR; const x=c.getContext('2d'); x.setTransform(DPR,0,0,DPR,0,0); return [w,h]; }
+function bowRings(ctx,cx,cy,k,alphaP,alphaS){
+  ctx.save();
+  ctx.fillStyle='rgba(255,255,255,.07)'; ctx.beginPath(); ctx.arc(cx,cy,40*k,0,7); ctx.fill();
+  ctx.lineWidth=k*9.5; ctx.strokeStyle='rgba(0,0,0,.2)'; ctx.beginPath(); ctx.arc(cx,cy,46.6*k,0,7); ctx.stroke();
+  COLORS.forEach((c,j)=>{ ctx.globalAlpha=alphaP; ctx.strokeStyle=c; ctx.lineWidth=k*.38; ctx.beginPath(); ctx.arc(cx,cy,(42.3-j*.32)*k,0,7); ctx.stroke(); });
+  COLORS.forEach((c,j)=>{ ctx.globalAlpha=alphaS; ctx.strokeStyle=c; ctx.lineWidth=k*.5; ctx.beginPath(); ctx.arc(cx,cy,(50.6+j*.45)*k,0,7); ctx.stroke(); });
+  ctx.restore();
+}
+function drawSun(){
+  const [w,h]=fitCanvas(suc,280); const hs=+$('#sunRange').value;
+  const horizon=h*.8, k=Math.min(w/100,horizon/48), cx=w/2, cy=horizon+hs*k;
+  const warm=1-hs/60;
+  const sg=sx.createLinearGradient(0,0,0,horizon); sg.addColorStop(0,'#2c4f6b'); sg.addColorStop(1,`rgb(${150+80*warm},${150+40*warm},${140})`);
+  sx.fillStyle=sg; sx.fillRect(0,0,w,horizon);
+  sx.save(); sx.beginPath(); sx.rect(0,0,w,horizon); sx.clip(); bowRings(sx,cx,cy,k,.85,.3); sx.restore();
+  const gg=sx.createLinearGradient(0,horizon,0,h); gg.addColorStop(0,'#2f6b3d'); gg.addColorStop(1,'#163a22'); sx.fillStyle=gg; sx.fillRect(0,horizon,w,h-horizon);
+  // observer & shadow
+  sx.fillStyle='#0c1d14'; sx.beginPath(); sx.arc(cx,horizon+18,6,0,7); sx.fill(); sx.fillRect(cx-5,horizon+24,10,22);
+  sx.strokeStyle='rgba(255,255,255,.5)'; sx.setLineDash([4,5]); sx.beginPath(); sx.moveTo(cx,horizon+18); sx.lineTo(cx,Math.min(h-4,cy)); sx.stroke(); sx.setLineDash([]);
+  sx.fillStyle='#fff'; sx.font='13px Tajawal'; sx.textAlign='center'; sx.fillText('أنتِ',cx+24,horizon+30);
+  const top=42-hs;
+  $('#sunH').textContent=AR(hs)+'°'; $('#bowTop').textContent= top>0? AR(top)+'°':'تحت الأفق';
+  $('#sunMsg').textContent = top>0 ? (hs<10?'الشمس قريبة من الأفق: القوس كبير ومرتفع، كما يحدث صباحًا وقبيل الغروب.':'كلما ارتفعت الشمس انخفض القوس.') : 'الشمس أعلى من ٤٢°: القوس كله تحت الأفق، ولهذا لا نراه وقت الظهيرة.';
+}
+$('#sunRange').oninput=drawSun;
+
+/* ---------- cone / drops canvas ---------- */
+const cnv=$('#coneCanvas'), cx2=cnv.getContext('2d'); const cdrops=[];
+for(let i=0;i<2600;i++) cdrops.push({x:Math.random(),y:Math.random(),v:.0006+Math.random()*.0012});
+$('#planeBtn').onclick=e=>{ planeMode=!planeMode; e.currentTarget.classList.toggle('on',planeMode); e.currentTarget.textContent=planeMode?'🏞️ عودي إلى الأرض':'✈️ شاهديه من الطائرة'; };
+let coneSize=[0,0];
+function drawCone(){
+  if(cur!==8) return;
+  const [w,h]=coneSize; cx2.clearRect(0,0,w,h);
+  const cX=w/2, cY=planeMode?h/2:h*.72, k=planeMode?Math.min(w,h)/(2*44):w/(2*46);
+  cx2.fillStyle='rgba(20,40,55,.6)'; cx2.fillRect(0,0,w,h);
+  cdrops.forEach(d=>{
+    d.y+=d.v; if(d.y>1){d.y=0;d.x=Math.random();}
+    const x=d.x*w, y=d.y*h, ang=Math.hypot(x-cX,y-cY)/k;
+    let col=null, a=1, r=1.2;
+    if(ang>=40.1&&ang<=42.4){ col=COLORS[Math.min(6,Math.floor((42.4-ang)/2.3*7))]; r=2.4; }
+    else if(ang>=50.5&&ang<=53.6){ col=COLORS[Math.min(6,Math.floor((ang-50.5)/3.1*7))]; a=.45; r=2; }
+    if(col){ cx2.globalAlpha=a; cx2.fillStyle=col; cx2.shadowColor=col; cx2.shadowBlur=8; }
+    else { cx2.globalAlpha=.18; cx2.fillStyle='#cfe4f2'; cx2.shadowBlur=0; }
+    cx2.beginPath(); cx2.arc(x,y,r,0,7); cx2.fill();
+  });
+  cx2.shadowBlur=0; cx2.globalAlpha=1;
+  // antisolar point
+  cx2.fillStyle='#f6e3b4'; cx2.beginPath(); cx2.arc(cX,cY,4,0,7); cx2.fill();
+  cx2.font='13px Tajawal'; cx2.textAlign='center'; cx2.fillStyle='#fff'; cx2.fillText('ظل رأسكِ',cX,cY-10);
+  if(!planeMode){ const g=cx2.createLinearGradient(0,h*.72,0,h); g.addColorStop(0,'#2f6b3d'); g.addColorStop(1,'#14331f'); cx2.fillStyle=g; cx2.fillRect(0,h*.72+8,w,h); }
+}
+
+/* ---------- conditions ---------- */
+$$('.cond').forEach(c=>c.onclick=()=>{ c.classList.toggle('ok'); if(soundOn) chime(3); $('#condBow').classList.toggle('show',$$('.cond.ok').length===3); });
+
+/* ---------- quiz ---------- */
+const Q=[
+ ['أين يجب أن تكون الشمس لكي تري القوس؟',['خلفكِ','أمامكِ','فوق رأسكِ تمامًا'],0,'يرجع الضوء من القطرات نحو جهة الشمس، لذلك تكون الشمس خلفكِ والمطر أمامكِ.'],
+ ['ما الظاهرة التي تفصل الضوء الأبيض إلى ألوان؟',['الامتصاص','التفرّق (التشتت)','الانعكاس فقط'],1,'كل لون ينكسر بمقدار مختلف فتنفصل الألوان.'],
+ ['كم تبلغ زاوية القوس الرئيسي عن النقطة المقابلة للشمس تقريبًا؟',['١٠°','٩٠°','٤٢°'],2,'ديكارت حسبها عام ١٦٣٧م.'],
+ ['لماذا يظهر البنفسجي في الجهة الداخلية من القوس الرئيسي؟',['لأنه ينكسر أكثر فيخرج بزاوية أصغر (~٤٠°)','لأنه أخف وزنًا','لأنه أسرع من الأحمر في الماء'],0,'الانكسار الأكبر يعطي زاوية خروج أصغر.'],
+ ['ما ترتيب الألوان في القوس الثانوي؟',['مثل الرئيسي','معكوس: الأحمر في الداخل','بلا ألوان'],1,'سبب ذلك الانعكاس الداخلي الإضافي.']
+];
+let score=0, answered=0;
+Q.forEach((q,qi)=>{
+  const box=document.createElement('div'); box.className='q card';
+  box.innerHTML='<h3>'+AR(qi+1)+'. '+q[0]+'</h3><div class="opts"></div><div class="fb"></div>';
+  q[1].forEach((o,oi)=>{ const b=document.createElement('button'); b.textContent=o; b.onclick=()=>{
+      if(box.dataset.done) return; box.dataset.done=1; answered++;
+      const ok=oi===q[2]; if(ok) score++;
+      b.classList.add(ok?'right':'wrong'); box.querySelectorAll('button')[q[2]].classList.add('right');
+      box.querySelector('.fb').textContent=(ok?'أحسنتِ! ':'الإجابة الصحيحة مظللة بالأخضر. ')+q[3];
+      if(soundOn) chime(ok?4:0);
+      if(answered===Q.length) $('#score').innerHTML='نتيجتكِ: <span class="spec-text">'+AR(score)+' / '+AR(Q.length)+'</span> '+(score===Q.length?'🌈 ممتاز!':score>=3?'✨ رائع!':'💧 أعيدي المحاولة بعد مراجعة الرحلة');
+    }; box.querySelector('.opts').appendChild(b); });
+  $('#quiz').appendChild(box);
+});
+
+/* ---------- lifecycle ---------- */
+function onEnter(i){
+  if(i===0) coverStart=performance.now();
+  if(i===6){ clearInterval(playT); drawDrop(dropStage||1); }
+  if(i===7) requestAnimationFrame(drawSun);
+  if(i===8) requestAnimationFrame(()=>{ coneSize=fitCanvas(cnv,300); });
+}
+function resizeAll(){ resizeSky(); resizeCover(); if(cur===7) drawSun(); if(cur===8) coneSize=fitCanvas(cnv,300); }
+addEventListener('resize',resizeAll);
+function loop(t){ drawSky(t); drawCover(t); drawCone(); requestAnimationFrame(loop); }
+resizeAll(); drawDrop(1);
+const start=parseInt(location.hash.slice(1))-1; go(isNaN(start)?0:start);
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
